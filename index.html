@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>魔术师背后 · 3D 魔术解密</title>
-    <meta name="description" content="用 Three.js 重现经典魔术：先看表演，再切到透视模式看手里藏了什么。" />
+    <meta name="description" content="十三个经典魔术的 3D 剧场：先看表演，再打开工作灯，看清手里、箱子里、镜子后面藏了什么。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Cpath d='M20 14h24v26H20z' fill='%23fff'/%3E%3Cpath d='M20 33h24v6H20z' fill='%23d70015'/%3E%3Crect x='11' y='40' width='42' height='7' rx='3.5' fill='%23fff'/%3E%3C/svg%3E" />
   </head>
   <body>
     <div id="app">
@@ -16,12 +17,14 @@
         <nav id="tricks" class="tricks" aria-label="魔术列表"></nav>
         <footer class="side-foot">
           <button id="theme" class="btn btn-sm" type="button">深色</button>
-          <span class="muted">拖动旋转 · 滚轮缩放</span>
+          <button id="atlasBtn" class="btn btn-sm" type="button">原理图鉴</button>
         </footer>
       </aside>
 
       <main class="stage">
         <div id="view"></div>
+        <div id="labels" class="labels" aria-hidden="true"></div>
+        <div id="loading" class="loading"><i class="spinner"></i><span>正在布置舞台</span></div>
 
         <div class="topbar">
           <div class="seg" role="tablist" aria-label="观看模式">
@@ -29,7 +32,11 @@
             <button id="modeReveal" class="seg-item" type="button" role="tab">解密</button>
           </div>
           <button id="resetCam" class="btn btn-sm float" type="button">观众视角</button>
+          <button id="backCam" class="btn btn-sm float" type="button">后台视角</button>
+          <button id="dossierBtn" class="btn btn-sm float" type="button" aria-expanded="false">原理档案</button>
         </div>
+
+        <aside id="dossier" class="dossier" aria-label="原理档案" hidden></aside>
 
         <section class="caption" aria-live="polite">
           <div class="cap-head">
@@ -42,7 +49,7 @@
             <p id="secret"></p>
             <div id="keys" class="keys"></div>
           </div>
-          <p id="hint" class="hint muted">切到「解密」，碗和手会变透明，被藏起来的东西带蓝色描边。</p>
+          <p id="hint" class="hint muted">切到「解密」：剧场亮起工作灯，道具变透明，藏起来的东西带蓝色描边。</p>
 
           <div class="transport">
             <button id="prev" class="icon-btn" type="button" aria-label="上一步">
@@ -57,6 +64,12 @@
           </div>
         </section>
       </main>
+    </div>
+    <div id="atlas" class="modal-overlay" hidden>
+      <div class="modal atlas" role="dialog" aria-modal="true" aria-label="原理图鉴">
+        <div class="atlas-head"><div><h2>原理图鉴</h2><p>魔术千变万化，底层的办法就这么几条</p></div><button id="atlasX" class="modal-x" type="button" aria-label="关闭">✕</button></div>
+        <div id="atlasBody" class="atlas-body"></div>
+      </div>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>

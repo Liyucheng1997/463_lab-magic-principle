@@ -10,21 +10,23 @@ button { font-family: inherit; cursor: pointer; }
 .brand h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; }
 .brand p { margin: 6px 0 0; color: var(--text-2, #6e6e73); font-size: 13px; }
 
-.tricks { display: flex; flex-direction: column; gap: 4px; overflow: auto; flex: 1; min-height: 0; }
-.trick { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; border: 0; border-radius: var(--r); background: transparent; color: var(--text); text-align: left; transition: background 0.15s, transform 0.15s; }
+.tricks { display: flex; flex-direction: column; gap: 16px; overflow: auto; flex: 1; min-height: 0; }
+.tgroup { display: flex; flex-direction: column; gap: 2px; }
+.tgroup h3 { margin: 0 0 4px; padding: 0 10px; font-size: 12px; font-weight: 600; color: var(--text-3, #86868b); }
+.trick { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 0; border-radius: var(--r); background: transparent; color: var(--text); text-align: left; transition: background 0.15s, transform 0.15s; }
 .trick:hover { background: var(--hover); }
 .trick:active { transform: scale(0.98); }
-.trick > * { line-height: 1.45; }
-.trick strong { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
-.trick-tag { font-size: 11.5px; color: var(--text-3, #86868b); }
-.trick-blurb { font-size: 12.5px; color: var(--text-2, #6e6e73); }
+.trick img { width: 56px; height: 56px; flex: none; border-radius: 10px; object-fit: cover; background: #17110f; }
+.trick-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.4; }
+.trick strong { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+.trick-blurb { font-size: 12px; color: var(--text-2, #6e6e73); }
 .trick.on { background: var(--primary-soft); }
-.trick.on strong, .trick.on .trick-tag { color: var(--primary); }
+.trick.on strong { color: var(--primary); }
 
 .side-foot { display: flex; align-items: center; gap: 10px; padding: 0 6px; font-size: 12px; }
 
 /* ---------- 舞台 ---------- */
-.stage { position: relative; min-width: 0; min-height: 0; }
+.stage { background: #060506; position: relative; min-width: 0; min-height: 0; }
 #view { position: absolute; inset: 0; }
 #view canvas { display: block; touch-action: none; }
 
@@ -33,6 +35,7 @@ button { font-family: inherit; cursor: pointer; }
 .seg { display: flex; padding: 3px; background: var(--fill); border-radius: 99px; }
 .seg-item { height: 30px; padding: 0 22px; border: 0; border-radius: 99px; background: transparent; color: var(--text-2, #6e6e73); font-size: 13px; font-weight: 500; transition: background 0.2s, color 0.2s; }
 .seg-item.on { background: var(--panel); color: var(--text); box-shadow: var(--shadow-card); }
+.btn.float.active { color: var(--primary); }
 .btn.float { background: var(--panel); box-shadow: var(--shadow-card); height: 30px; }
 
 .caption { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(680px, calc(100% - 32px)); box-sizing: border-box; padding: 18px 22px 14px; background: var(--panel); border-radius: var(--r-lg); box-shadow: var(--shadow-lift); }
@@ -58,18 +61,64 @@ button { font-family: inherit; cursor: pointer; }
 .tseg i { display: block; height: 100%; width: 0; background: var(--primary); }
 #speed { min-width: 54px; }
 
+/* ---------- 3D 标注 ---------- */
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.tag3d { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.25s; will-change: transform; }
+.tag3d.on { opacity: 1; }
+.tag3d span { position: absolute; transform: translate(-50%, -50%); padding: 3px 10px; border-radius: 99px; background: var(--primary); color: #fff; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.tag3d i { position: absolute; left: 0; top: 0; height: 1.5px; background: var(--primary); transform-origin: 0 50%; }
+.tag3d i::after { content: ''; position: absolute; right: -3px; top: -2.5px; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 2px #fff; }
+.tag3d.warn span, .tag3d.warn i, .tag3d.warn i::after { background: #ff9f0a; }
+.tag3d.warn span { color: #1d1d1f; }
+.tag3d.plain span { background: #fff; color: #1d1d1f; }
+.tag3d.plain i, .tag3d.plain i::after { background: #fff; }
+
+.loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #060506; color: #a1a1a6; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+.loading.on { opacity: 1; transition: none; }
+.loading .spinner { border-color: #2c2c2e; border-top-color: #0a84ff; }
+
+/* ---------- 原理档案 ---------- */
+.dossier { position: absolute; top: 62px; right: 16px; width: 288px; max-height: calc(100% - 330px); min-height: 200px; overflow: auto; padding: 18px 20px 20px; background: var(--panel); border-radius: var(--r-lg); box-shadow: var(--shadow-lift); animation: riseIn 0.25s var(--ease-out); }
+.dossier header { display: flex; align-items: center; justify-content: space-between; }
+.dossier h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.dossier section { margin-top: 16px; }
+.dossier h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--text-3, #86868b); }
+.dossier p { margin: 0; line-height: 1.7; }
+.pchip { display: inline-flex; align-items: center; gap: 6px; margin: 0 6px 6px 0; height: 28px; padding: 0 12px; border: 0; border-radius: 99px; background: var(--primary-soft); color: var(--primary); font-size: 12.5px; font-weight: 500; }
+[hidden] { display: none !important; }
+
+/* ---------- 原理图鉴 ---------- */
+.atlas { width: min(860px, calc(100vw - 32px)); }
+.atlas-head { display: flex; justify-content: space-between; align-items: flex-start; padding: 24px 24px 8px 28px; }
+.atlas-head h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+.atlas-head p { margin: 4px 0 0; color: var(--text-2, #6e6e73); }
+.atlas-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; padding: 12px 24px 24px; overflow: auto; }
+.atlas article { padding: 16px 18px; border-radius: 16px; background: var(--panel-2, #f5f5f7); display: flex; flex-direction: column; transition: box-shadow 0.2s; }
+.atlas article.hit { box-shadow: 0 0 0 2px var(--primary); }
+.atlas article h3 { margin: 0; display: flex; gap: 8px; align-items: center; font-size: 16px; font-weight: 600; }
+.atlas article p { flex: 1; margin: 8px 0 12px; line-height: 1.65; color: var(--text-2, #6e6e73); }
+.atlas article div { display: flex; flex-wrap: wrap; gap: 6px; }
+.atlas .chip { height: 26px; padding: 0 12px; background: var(--panel); color: var(--primary); font-size: 12px; }
+
 /* ---------- 窄屏 ---------- */
 @media (max-width: 760px) {
-  #app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .side { padding: 12px 12px 8px; gap: 8px; }
+  #app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .side { padding: 12px 12px 8px; gap: 8px; min-width: 0; }
   .brand { display: flex; align-items: baseline; gap: 10px; padding: 0 4px; }
   .brand h1 { font-size: 18px; }
-  .brand p { margin: 0; font-size: 12px; }
+  .brand p { display: none; }
   .tricks { flex-direction: row; overflow-x: auto; flex: none; }
+  .tgroup { flex-direction: row; flex: none; }
+  .tgroup h3 { display: none; }
   .trick { flex-shrink: 0; padding: 8px 14px; }
-  .trick-tag, .trick-blurb, .side-foot { display: none; }
+  .trick img, .trick-blurb, #theme { display: none; }
+  .side { position: relative; }
+  .side-foot { position: absolute; top: 8px; right: 8px; }
+  .topbar .float { padding: 0 10px; }
+  .seg-item { padding: 0 14px; }
+  .dossier { left: 10px; right: 10px; top: 54px; width: auto; max-height: 45%; }
   .trick strong { font-size: 14px; }
-  .topbar { top: 10px; }
+  .topbar { top: 10px; left: 8px; right: 8px; gap: 6px; }
   .caption { bottom: 10px; padding: 14px 16px 10px; }
   .cap-head h2 { font-size: 16px; }
   .see, .secret p { font-size: 13px; }
